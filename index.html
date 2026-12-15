@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Home Energy Management System</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>⚡ Smart Energy</h2>
+
+        <ul>
+    <li>
+        <a href="#dashboard">
+            <i class="fas fa-chart-line"></i> Dashboard
+        </a>
+    </li>
+
+    <li>
+        <a href="#appliances">
+            <i class="fas fa-plug"></i> Appliances
+        </a>
+    </li>
+
+    <li>
+        <a href="#suggestions">
+            <i class="fas fa-lightbulb"></i> Suggestions
+        </a>
+    </li>
+</ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+
+        <header>
+            <h1>Smart Home Energy Management System</h1>
+            <p>
+                Consumption and bills are estimated based on user input,
+                not live electricity meter readings.
+            </p>
+        </header>
+
+        <!-- Dashboard Cards -->
+        <section class="cards" id="dashboard"></section>
+
+            <div class="card">
+                <h3>Total Appliances</h3>
+                <p id="totalAppliances">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Daily Units</h3>
+                <p id="dailyUnits">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Monthly Units</h3>
+                <p id="monthlyUnits">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Estimated Bill</h3>
+                <p id="estimatedBill">₹0</p>
+            </div>
+
+        </section>
+
+        <!-- Form -->
+        <section class="form-section" id="appliances"></section>
+
+            <h2>Add Appliance</h2>
+
+            <div class="form-grid">
+
+                <input type="text" id="name" placeholder="Appliance Name">
+
+                <select id="room">
+                    <option>Bedroom</option>
+                    <option>Kitchen</option>
+                    <option>Hall</option>
+                </select>
+
+                <input type="number" id="wattage"
+                       placeholder="Wattage">
+
+                <input type="number" id="hours"
+                       placeholder="Daily Usage Hours">
+
+                <input type="number" id="quantity"
+                       placeholder="Quantity">
+
+                <button onclick="addAppliance()">
+                    Add Appliance
+                </button>
+
+            </div>
+
+            <div class="tariff">
+                <label>Electricity Tariff (₹/Unit)</label>
+                <input type="number"
+                       id="tariff"
+                       value="8"
+                       onchange="updateDashboard()">
+            </div>
+
+        </section>
+
+        <!-- Appliance Table -->
+        <section>
+
+            <h2>Appliance List</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Room</th>
+                        <th>Watts</th>
+                        <th>Hours</th>
+                        <th>Qty</th>
+                        <th>Daily kWh</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="applianceTable"></tbody>
+
+            </table>
+
+        </section>
+
+        <!-- Charts -->
+
+        <section class="charts">
+
+            <div class="chart-card">
+                <h2>Energy Consumption</h2>
+                <canvas id="energyChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h2>Room-wise Usage</h2>
+                <canvas id="roomChart"></canvas>
+            </div>
+
+        </section>
+
+        <!-- Highest Consumer -->
+
+        <section class="highest">
+            <h2>Highest Energy Consumer</h2>
+            <p id="highestConsumer">No data</p>
+        </section>
+
+        <!-- Suggestions -->
+
+        <section class="suggestions" id="suggestions"></section>
+            <h2>Energy Saving Suggestions</h2>
+            <ul id="suggestionList"></ul>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
